@@ -89,6 +89,16 @@ setiap push ke branch `main` (atau manual lewat *Run workflow*). Unduh artefak
 dari tab **Actions → teratas → Artifacts**. Rilis CI masih memakai debug key;
 ganti dengan upload keystore sebelum distribusi ke Play Store.
 
+### Rilis otomatis lewat tag (GitHub Releases)
+File `.github/workflows/release-tag.yml` membuat **GitHub Release** lengkap dengan
+APK dan AAB setiap tag `v*.*.*` di-push:
+```bash
+git tag -a v1.1.0 -m "Garda Security 1.1.0"
+git push origin v1.1.0
+```
+Setelah workflow selesai, unduh `garda-security-vX.Y.Z-release.apk` dan
+`garda-security-vX.Y.Z-release.aab` dari halaman **Releases** repo.
+
 ### IPA (App Store / TestFlight) — di macOS
 ```bash
 cd ios
