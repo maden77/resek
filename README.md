@@ -1,5 +1,7 @@
 # Garda Security — Aplikasi Keamanan Perangkat (gaya Malwarebytes / Bitdefender)
 
+![Build APK & AAB](https://github.com/maden77/resek/actions/workflows/build-apk.yml/badge.svg)
+
 Aplikasi Flutter lintas platform: **Android (APK & AAB)** dan **iOS (source siap IPA)**.
 Fokus: audit keamanan lokal — analisis aplikasi & izin sensitif, cek root/jailbreak,
 kunci layar, debug USB, jaringan Wi-Fi/VPN, dan pemindaian berkas berisiko.
@@ -80,6 +82,12 @@ flutter build apk --release
 flutter build appbundle --release
 # Hasil: build/app/outputs/bundle/release/app-release.aab
 ```
+
+### Build otomatis GitHub Actions
+File `.github/workflows/build-apk.yml` otomatis membuat **APK release** dan **AAB**
+setiap push ke branch `main` (atau manual lewat *Run workflow*). Unduh artefak
+dari tab **Actions → teratas → Artifacts**. Rilis CI masih memakai debug key;
+ganti dengan upload keystore sebelum distribusi ke Play Store.
 
 ### IPA (App Store / TestFlight) — di macOS
 ```bash
