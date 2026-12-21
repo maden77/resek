@@ -61,6 +61,20 @@ jobs:
           cp build/app/outputs/bundle/release/app-release.aab "garda-security-${TAG}-release.aab"
           ls -lh garda-security-*-release.*
 
+      - name: Upload APK ke artefak Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: garda-security-release-apk
+          path: garda-security-*-release.apk
+          if-no-files-found: error
+
+      - name: Upload AAB ke artefak Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: garda-security-release-aab
+          path: garda-security-*-release.aab
+          if-no-files-found: error
+
       - name: Publish GitHub Release dengan APK & AAB
         uses: softprops/action-gh-release@v2
         with:
